@@ -10,6 +10,7 @@ from PyQt6.QtWidgets import QApplication, QMenu, QMessageBox, QSystemTrayIcon
 
 from flashcap.core.capture_manager import CaptureManager
 from flashcap.core.hotkey_manager import HotkeyManager
+from flashcap.core.paths import resource_path
 from flashcap.core.settings import SettingsStore
 from flashcap.ui.capture_toast import CaptureToast
 from flashcap.ui.mini_toolbar import MiniToolbar
@@ -52,7 +53,7 @@ class MainApplication(QObject):
             )
 
     def _load_stylesheet(self) -> None:
-        stylesheet_path = Path(__file__).resolve().parents[1] / "resources" / "styles.qss"
+        stylesheet_path = resource_path("resources", "styles.qss")
         if stylesheet_path.exists():
             self._dialog_stylesheet = stylesheet_path.read_text(encoding="utf-8")
 

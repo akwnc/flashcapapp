@@ -6,6 +6,7 @@ from PyQt6.QtCore import QSharedMemory
 from PyQt6.QtWidgets import QApplication, QMessageBox
 
 from flashcap.app.main_application import MainApplication
+from flashcap.core.paths import is_frozen
 
 
 def _ensure_single_instance(app: QApplication) -> bool:
@@ -16,8 +17,12 @@ def _ensure_single_instance(app: QApplication) -> bool:
                 None,
                 "FlashCap",
                 "FlashCap zaten çalışıyor.\n\n"
-                "Görev Yöneticisi'nden tüm 'python' süreçlerini kapatın, "
-                "sonra tekrar deneyin.",
+                + (
+                    "Görev Yöneticisi'nden FlashCap sürecini kapatın, sonra tekrar deneyin."
+                    if is_frozen()
+                    else "Görev Yöneticisi'nden tüm 'python' süreçlerini kapatın, "
+                    "sonra tekrar deneyin."
+                )
             )
         return False
     shared.create(1)

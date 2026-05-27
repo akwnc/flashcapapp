@@ -1,0 +1,7 @@
+dist/
+build/
+*.spec.bak
+__pycache__/
+*.pyc
+.venv/
+installer/assets/icon.ico

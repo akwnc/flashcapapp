@@ -6,6 +6,8 @@ import shutil
 import sys
 from pathlib import Path
 
+from flashcap.core.paths import app_root, is_frozen
+
 if sys.platform == "win32":
     import winreg
 else:
@@ -15,12 +17,8 @@ APP_REGISTRY_NAME = "FlashCap"
 RUN_KEY_PATH = r"Software\Microsoft\Windows\CurrentVersion\Run"
 
 
-def _project_root() -> Path:
-    return Path(__file__).resolve().parents[2]
-
-
 def _main_script() -> Path:
-    return _project_root() / "main.py"
+    return app_root() / "main.py"
 
 
 def _pythonw_executable() -> Path:
@@ -38,12 +36,11 @@ def _pythonw_executable() -> Path:
 
 def build_startup_command() -> str:
     """Build a startup command that launches FlashCap in tray-only mode."""
+    if is_frozen():
+        return f'"{Path(sys.executable)}" --tray-only'
+
     launcher = _pythonw_executable()
     script = _main_script()
-
-    if launcher.name.lower() in {"pyw.exe", "py.exe"}:
-        return f'"{launcher}" "{script}" --tray-only'
-
     return f'"{launcher}" "{script}" --tray-only'
 
 
